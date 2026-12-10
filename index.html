@@ -4,37 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>BL37XU 후면광 시료 받침 초안 (2026-12-10)</title>
-<meta name="claude:search" content="방사광 빔라인 시료 스테이지에 올리는 후면 광조사 시료 받침의 3D CAD 초안 뷰어. 모델을 돌려 보고 층(받침, 광원, 박막·싱글셀 인서트, 빔라인 도면 판독)을 켜고 끄며 부품을 눌러 이름과 품번을 본다. three.js 3D viewer, jig, sample holder, back illumination.">
+<meta name="claude:search" content="방사광 빔라인 시료 스테이지에 올리는 후면 광조사 시료 받침의 3D CAD 초안 뷰어. 모델을 돌려 보고 층을 켜고 끄며 부품을 눌러 이름과 품번을 본다. 테마 세 가지(스튜디오, 도면, 다크)를 바꿔 볼 수 있다. three.js 3D viewer, jig, sample holder.">
 <link rel="icon" href="data:,">
 <style>
-  :root { --bg:#eef0f3; --ink:#1d2430; --line:#cfd5de; --acc:#1f3b63; }
+  :root { --bg:#eef0f3; --ink:#1d2430; --line:#cfd5de; --acc:#1f3b63; --card:#ffffff; --mute:#555; --btn:#b9c2cf; --onink:#ffffff; --rad:4px;
+          --stage:radial-gradient(ellipse at 50% 35%, #ffffff 0%, #e9edf2 55%, #cfd6df 100%); --tagbg:rgba(255,255,255,.85); }
+  body[data-theme="b"] { --bg:#fbfbf7; --ink:#111111; --line:#111111; --acc:#111111; --card:#ffffff; --mute:#444; --btn:#111111; --onink:#ffffff; --rad:0px;
+          --stage:linear-gradient(#e4e6e2 1px, transparent 1px) 0 0/100% 40px, linear-gradient(90deg, #e4e6e2 1px, transparent 1px) 0 0/40px 100%, #ffffff; --tagbg:rgba(255,255,255,.92); }
+  body[data-theme="c"] { --bg:#0d131a; --ink:#d9e2ec; --line:#263340; --acc:#f0a030; --card:#141d27; --mute:#8fa1b3; --btn:#33424f; --onink:#10151b; --rad:3px;
+          --stage:radial-gradient(ellipse at 50% 30%, #1d2a38 0%, #101821 60%, #070b10 100%); --tagbg:rgba(13,19,26,.82); }
+  body[data-theme="b"] h1 { background:#fff; color:#111; border-bottom:2px solid #111; font-family:Consolas,"Malgun Gothic",monospace; }
+  body[data-theme="c"] h1 { background:#0a0f15; color:#f0a030; border-bottom:1px solid #263340; }
   * { box-sizing: border-box; }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif; -webkit-text-size-adjust:100%; }
   body { display:flex; flex-direction:column; height:100dvh; overflow:hidden; }
   h1 { margin:0; padding:7px 10px; font-size:14px; line-height:1.3; font-weight:700; background:var(--acc); color:#fff; }
   h1 small { font-weight:400; opacity:.85; }
-  #stage { position:relative; flex:1 1 50dvh; min-height:46dvh; background:radial-gradient(ellipse at 50% 35%, #ffffff 0%, #e9edf2 55%, #cfd6df 100%); touch-action:none; }
+  #stage { position:relative; flex:1 1 50dvh; min-height:46dvh; background:var(--stage); touch-action:none; }
   #stage canvas { display:block; width:100%; height:100%; touch-action:none; }
-  #status { position:absolute; left:8px; top:6px; font-size:12px; color:#444; background:rgba(255,255,255,.85); padding:2px 6px; border-radius:4px; }
-  #omegaTag { position:absolute; right:8px; top:6px; font-size:12px; background:rgba(255,255,255,.85); padding:2px 6px; border-radius:4px; }
+  #status { position:absolute; left:8px; top:6px; font-size:12px; color:var(--mute); background:var(--tagbg); padding:2px 6px; border-radius:4px; }
+  #omegaTag { position:absolute; right:8px; top:6px; font-size:12px; color:var(--ink); background:var(--tagbg); padding:2px 6px; border-radius:4px; }
   #panel { flex:0 1 auto; max-height:50dvh; overflow-y:auto; padding:6px 8px 10px; border-top:1px solid var(--line); background:var(--bg); }
   .row { display:flex; flex-wrap:wrap; gap:5px; margin:0 0 6px; align-items:center; }
-  .lab { font-size:12px; color:#555; margin-right:2px; }
-  button { font:inherit; font-size:12px; padding:4px 9px; border:1px solid #b9c2cf; background:#fff; border-radius:4px; color:var(--ink); }
-  button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
-  .chip { font-size:12px; display:inline-flex; align-items:center; gap:3px; padding:3px 7px; border:1px solid #c8d0da; border-radius:12px; background:#fff; }
+  .lab { font-size:12px; color:var(--mute); margin-right:2px; }
+  button { font:inherit; font-size:12px; padding:4px 9px; border:1px solid var(--btn); background:var(--card); border-radius:var(--rad); color:var(--ink); }
+  button.on { background:var(--acc); color:var(--onink); border-color:var(--acc); }
+  .chip { font-size:12px; display:inline-flex; align-items:center; gap:3px; padding:3px 7px; border:1px solid var(--btn); border-radius:calc(var(--rad) * 3); background:var(--card); }
   input[type=range] { flex:1 1 160px; min-width:140px; }
-  #info { font-size:12.5px; line-height:1.5; background:#fff; border:1px solid var(--line); border-radius:6px; padding:6px 8px; min-height:44px; }
+  #info { font-size:12.5px; line-height:1.5; background:var(--card); border:1px solid var(--line); border-radius:var(--rad); padding:6px 8px; min-height:44px; }
   .tag { display:inline-block; font-size:11px; padding:0 6px; margin-left:6px; border-radius:9px; color:#fff; vertical-align:1px; }
   .own { background:#1a8f3c; } .new { background:#2a6fb5; } .draw { background:#c47f00; } .cat { background:#7a5bb5; } .smp { background:#6b7280; } .disp { background:#9aa3ae; }
-  .note { font-size:11.5px; color:#444; line-height:1.45; margin-top:6px; }
-  .note b { color:#1d2430; }
+  .note { font-size:11.5px; color:var(--mute); line-height:1.45; margin-top:6px; }
+  .note b { color:var(--ink); }
 </style>
 </head>
 <body>
 <h1>SPring-8 BL37XU 후면광 시료 받침 — 초안 <small>(2026-12-10 CAD, 출력·주문 전. 빔라인 쪽은 도면 판독)</small></h1>
 <div id="stage"><div id="status">불러오는 중…</div><div id="omegaTag"></div></div>
 <div id="panel">
+  <div class="row" id="themes"><span class="lab">테마</span><button data-v="a">A 스튜디오</button><button data-v="b">B 도면</button><button data-v="c">C 다크</button></div>
   <div class="row" id="views"><span class="lab">보기</span>
     <button data-v="all">전체</button><button data-v="top">위 (평면도)</button><button data-v="side">옆</button><button data-v="front">시료 앞</button><button data-v="light">광원 쪽</button></div>
   <div class="row" id="sIns"><span class="lab">시료 인서트</span><button data-v="film">박막 (25 × 25 유리)</button><button data-v="cell">싱글셀 (핀 4개)</button></div>
@@ -338,15 +346,28 @@ THREE.GLTFLoader=GLTFLoader;})();</script>
   renderer.outputEncoding = THREE.sRGBEncoding; renderer.setClearColor(0x000000, 0); renderer.localClippingEnabled = true;
   stage.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, 2, 5000);
-  (function env() {
-    const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d');
-    const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.45, '#dfe5ee'); gr.addColorStop(0.55, '#9aa3b0'); gr.addColorStop(1, '#5d6470');
-    g.fillStyle = gr; g.fillRect(0, 0, 512, 256); g.fillStyle = 'rgba(255,255,255,.95)'; g.fillRect(60, 30, 110, 40); g.fillRect(330, 20, 130, 50);
+  const camP = new THREE.PerspectiveCamera(35, 1, 2, 5000), camO = new THREE.OrthographicCamera(-1, 1, 1, -1, -4000, 8000);
+  let camera = camP, aspect = 1;
+  const THEMES = {
+    a: { ortho: false, fov: 30, tone: THREE.ACESFilmicToneMapping, expo: 1.15, env: ['#ffffff', '#e3e8ef', '#a3abb7', '#676e7a'], envI: 1.0, hemi: 0.45, sun: 1.15, fill: 0.35,
+         lift: [0xffffff, 0.0], flat: false, edge: [null, 0.22, 0.14], shadow: true, beamK: 1, ghostK: 1, add: false,
+         lab: ['rgba(255,255,255,0.82)', '#1d2430'], dim: [0x111111, 0x555555, 0x888888], map: {} },
+    b: { ortho: true, fov: 30, tone: THREE.NoToneMapping, expo: 1, env: ['#ffffff', '#ffffff', '#f2f2f2', '#e6e6e6'], envI: 0.0, hemi: 1.0, sun: 0.3, fill: 0.1,
+         lift: [0xffffff, 0.86], flat: true, edge: [0x111111, 0.95, 0.5], shadow: false, beamK: 0.9, ghostK: 0.35, add: false,
+         lab: ['rgba(255,255,255,0.92)', '#111111'], dim: [0x111111, 0x333333, 0x666666], map: { '#2a4a9a': '#1a3a8a', '#555': '#333', '#444': '#333' } },
+    c: { ortho: false, fov: 35, tone: THREE.ACESFilmicToneMapping, expo: 1.1, env: ['#5b6b7d', '#2c3846', '#121820', '#05070a'], envI: 0.9, hemi: 0.35, sun: 0.9, fill: 0.5,
+         lift: [0x8d99a8, 0.42], flat: false, edge: [0x86d2ff, 0.6, 0.32], shadow: false, beamK: 1.9, ghostK: 0.8, add: true,
+         lab: ['rgba(9,14,20,0.8)', '#e6eef7'], dim: [0xd9e2ec, 0x9fb0c0, 0x6f8192], map: { '#2a4a9a': '#8fb8ff', '#b00000': '#ff7466', '#555': '#aab8c6', '#444': '#aab8c6' } },
+  };
+  let TH = THEMES.a, themeKey = 'a';
+  function buildEnv() {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'); const e = TH.env;
+    const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, e[0]); gr.addColorStop(0.45, e[1]); gr.addColorStop(0.55, e[2]); gr.addColorStop(1, e[3]);
+    g.fillStyle = gr; g.fillRect(0, 0, 512, 256); g.fillStyle = themeKey === 'c' ? 'rgba(190,220,255,.9)' : 'rgba(255,255,255,.95)'; g.fillRect(60, 30, 110, 40); g.fillRect(330, 20, 130, 50);
     const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.encoding = THREE.sRGBEncoding;
-    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(t).texture; t.dispose(); pm.dispose();
-  })();
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 0.6));
+    const pm = new THREE.PMREMGenerator(renderer); if (scene.environment) scene.environment.dispose(); scene.environment = pm.fromEquirectangular(t).texture; t.dispose(); pm.dispose();
+  }
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x8a8f99, 0.6); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 1.0); sun.position.set(-250, 500, 380); scene.add(sun);
   const fill = new THREE.DirectionalLight(0xdfe8ff, 0.4); fill.position.set(300, 200, -250); scene.add(fill);
   const world = new THREE.Group(); world.rotation.x = -Math.PI / 2; scene.add(world);     // CAD Z up -> three Y up
@@ -355,7 +376,7 @@ THREE.GLTFLoader=GLTFLoader;})();</script>
 
   // ---- camera
   const orb = { target: new THREE.Vector3(), az: 0.6, pol: 1.0, r: 600 }, goal = { target: new THREE.Vector3(), az: 0.6, pol: 1.0, r: 600 };
-  const fit = () => Math.max(1, 1.2 / (camera.aspect || 1));
+  const fit = () => Math.max(1, 1.2 / (aspect || 1));
   const PRESETS = {
     all: () => ({ t: cad(20, 0, -30), az: -2.35, pol: 1.05, r: 620 * fit() }),
     top: () => ({ t: cad(0, 0, 0), az: -Math.PI / 2, pol: 0.001, r: 640 * fit() }),
@@ -376,8 +397,9 @@ THREE.GLTFLoader=GLTFLoader;})();</script>
     const s = Math.sin(orb.pol);
     camera.position.set(orb.target.x + orb.r * s * Math.sin(orb.az), orb.target.y + orb.r * Math.cos(orb.pol), orb.target.z + orb.r * s * Math.cos(orb.az));
     camera.up.set(0, 1, 0); camera.lookAt(orb.target);
+    if (camera === camO) { const h = orb.r * Math.tan(TH.fov * Math.PI / 360); camO.left = -h * aspect; camO.right = h * aspect; camO.top = h; camO.bottom = -h; camO.updateProjectionMatrix(); }
   }
-  function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!(w > 20 && h > 20)) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); dirty = true; }
+  function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!(w > 20 && h > 20)) return; renderer.setSize(w, h, false); aspect = w / h; camP.aspect = aspect; camP.updateProjectionMatrix(); dirty = true; }
   window.addEventListener('resize', resize); if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
   const ptrs = new Map(); let lastPinch = 0, lastMid = null, moved = 0; const el = renderer.domElement;
   el.addEventListener('pointerdown', (e) => { el.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; if (ptrs.size === 2) { lastPinch = 0; lastMid = null; } });
@@ -412,18 +434,19 @@ THREE.GLTFLoader=GLTFLoader;})();</script>
         o.geometry.deleteAttribute('color'); o.geometry.computeVertexNormals();
         const col = new THREE.Color(kc[0], kc[1], kc[2]).convertSRGBToLinear();
         const beam = (m.g === 'beam');
-        const mat = beam ? new THREE.MeshBasicMaterial({ color: col, transparent: mp[2] < 0.999, opacity: mp[2], depthWrite: false, side: THREE.DoubleSide })
-          : new THREE.MeshStandardMaterial({ color: col, metalness: mp[0], roughness: mp[1], transparent: mp[2] < 0.999, opacity: mp[2], side: mp[2] < 0.999 ? THREE.DoubleSide : THREE.FrontSide, envMapIntensity: 0.9, flatShading: false });
+        const mat = beam ? new THREE.MeshBasicMaterial({ color: col, transparent: mp[2] < 0.999, opacity: mp[2], depthWrite: false, side: THREE.DoubleSide, toneMapped: false })
+          : new THREE.MeshStandardMaterial({ color: col, metalness: mp[0], roughness: mp[1], transparent: mp[2] < 0.999, opacity: mp[2], side: mp[2] < 0.999 ? THREE.DoubleSide : THREE.FrontSide, envMapIntensity: 0.9, flatShading: false,
+              polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
         mat.depthWrite = !beam && mp[2] >= 0.9; o.material = mat; o.renderOrder = mp[2] < 0.999 ? 2 : 0;
         if (!beam && mp[2] >= 0.3 && o.geometry.attributes.position.count < 40000) {
           const eg = new THREE.EdgesGeometry(o.geometry, 35); const lum = 0.3 * kc[0] + 0.59 * kc[1] + 0.11 * kc[2];
           const ln = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: lum < 0.25 ? 0x56606e : 0x3a4150, transparent: true, opacity: mp[2] < 0.9 ? 0.35 : 0.55 }));
           o.add(ln); o.userData.edge = ln;
         }
-        const p = { obj: o, name: name, m: m }; parts.push(p);
+        const p = { obj: o, name: name, m: m, col: col.clone(), mp: mp, lum: 0.3 * kc[0] + 0.59 * kc[1] + 0.11 * kc[2], beam: beam }; parts.push(p);
       }
       for (const p of parts) { if (p.m.rot) rotG.attach(p.obj); else world.attach(p.obj); }
-      buildExtras(); buildToggles(); applyState(); status.hidden = true; document.body.dataset.loaded = String(parts.length);
+      buildToggles(); applyTheme(themeKey, true); status.hidden = true; document.body.dataset.loaded = String(parts.length);
       resize(); setView('all', true); applyQuery(); dirty = true;
     }, (err) => { status.textContent = '모델을 읽지 못했습니다'; errors.push(String(err)); console.error(err); });
   }
@@ -434,23 +457,24 @@ THREE.GLTFLoader=GLTFLoader;})();</script>
   function sprite(text, at, size, color) {
     const c = document.createElement('canvas'); const g = c.getContext('2d'); const fs = 44; g.font = '600 ' + fs + 'px Malgun Gothic, sans-serif';
     const lines = text.split('\n'); const w = Math.max(...lines.map((l) => g.measureText(l).width)) + 20; c.width = Math.ceil(w); c.height = fs * 1.25 * lines.length + 12;
-    g.font = '600 ' + fs + 'px Malgun Gothic, sans-serif'; g.fillStyle = 'rgba(255,255,255,0.82)'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = color || '#1d2430';
+    g.font = '600 ' + fs + 'px Malgun Gothic, sans-serif'; g.fillStyle = TH.lab[0]; g.fillRect(0, 0, c.width, c.height); g.fillStyle = color ? (TH.map[color] || color) : TH.lab[1];
     lines.forEach((l, i) => g.fillText(l, 10, fs * 1.05 + i * fs * 1.25));
-    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true, toneMapped: false }));
     const h = size || 7; s.scale.set(h * c.width / c.height, h, 1); s.position.copy(at); s.renderOrder = 9; return s;
   }
   function line(pts, color, dashed) {
     const g = new THREE.BufferGeometry().setFromPoints(pts.map((p) => new THREE.Vector3(p[0], p[1], p[2])));
-    const m = dashed ? new THREE.LineDashedMaterial({ color: color, dashSize: 4, gapSize: 3 }) : new THREE.LineBasicMaterial({ color: color });
+    const m = dashed ? new THREE.LineDashedMaterial({ color: color, dashSize: 4, gapSize: 3, toneMapped: false }) : new THREE.LineBasicMaterial({ color: color, toneMapped: false });
     const l = new THREE.Line(g, m); if (dashed) l.computeLineDistances(); return l;
   }
+  function clearGroup(g) { for (let i = g.children.length - 1; i >= 0; i--) { const c = g.children[i]; g.remove(c); if (c.geometry) c.geometry.dispose(); if (c.material) { if (c.material.map) c.material.map.dispose(); c.material.dispose(); } } }
   function buildExtras() {
-    const P = META.P;
+    const P = META.P; for (const k in extras) clearGroup(extras[k]);
     // detector fan 45..90 deg in the horizontal plane (+Y side, measured from the upstream beam)
     const sh = new THREE.Shape(); sh.moveTo(0, 0); const R = 130;
     for (let a = 45; a <= 90; a += 3) sh.lineTo(-R * Math.cos(a * Math.PI / 180), R * Math.sin(a * Math.PI / 180));
     sh.lineTo(0, 0);
-    const fan = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: 0x3355aa, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide }));
+    const fan = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: themeKey === 'c' ? 0x6fa8ff : 0x3355aa, transparent: true, opacity: themeKey === 'c' ? 0.2 : 0.12, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
     extras.beams.add(fan);
     extras.beams.add(sprite('검출기 자리 45–90°\n(슬라이드 글)', new THREE.Vector3(-70, 130, 8), 9, '#2a4a9a'));
     const pd = P.det_phi * Math.PI / 180;
@@ -458,15 +482,53 @@ THREE.GLTFLoader=GLTFLoader;})();</script>
     extras.beams.add(sprite('X선 (KB 쪽에서)', new THREE.Vector3(-200, 0, 12), 8, '#b00000'));
     // dimensions
     const d = extras.dims;
-    d.add(line([[0, -45, 0], [P.bar_x[1], -45, 0]], 0x111111)); d.add(sprite('65 (도면 치수)', new THREE.Vector3(P.bar_x[1] / 2, -45, 8), 7));
-    d.add(line([[0, 40, 0], [0, 40, -P.beam_h]], 0x111111)); d.add(sprite('96 (테이블 → 빔)', new THREE.Vector3(0, 40, -P.beam_h / 2), 7));
-    d.add(line([[0, -62, 22], [P.kb_x[1], -62, 22]], 0x555555)); d.add(sprite('KB 상자 약 96 (축척 판독)', new THREE.Vector3(P.kb_x[1] / 2, -62, 30), 6.5, '#444'));
-    const L = -P.upstream_limit; d.add(line([[L, -60, -40], [L, 60, -40], [L, 60, 40], [L, -60, 40], [L, -60, -40]], 0x888888, true));
+    d.add(line([[0, -45, 0], [P.bar_x[1], -45, 0]], TH.dim[0])); d.add(sprite('65 (도면 치수)', new THREE.Vector3(P.bar_x[1] / 2, -45, 8), 7));
+    d.add(line([[0, 40, 0], [0, 40, -P.beam_h]], TH.dim[0])); d.add(sprite('96 (테이블 → 빔)', new THREE.Vector3(0, 40, -P.beam_h / 2), 7));
+    d.add(line([[0, -62, 22], [P.kb_x[1], -62, 22]], TH.dim[1])); d.add(sprite('KB 상자 약 96 (축척 판독)', new THREE.Vector3(P.kb_x[1] / 2, -62, 30), 6.5, '#444'));
+    const L = -P.upstream_limit; d.add(line([[L, -60, -40], [L, 60, -40], [L, 60, 40], [L, -60, 40], [L, -60, -40]], TH.dim[2], true));
     d.add(sprite('상류 50 mm 권고선', new THREE.Vector3(L, -60, 46), 6.5, '#555'));
     // side-view circle (meaning not identified)
     const pts = []; const sc = P.side_circle; for (let a = 0; a <= 360; a += 6) pts.push([sc[0] + sc[1] * Math.cos(a * Math.PI / 180), 0, sc[1] * Math.sin(a * Math.PI / 180)]);
-    extras.beamline.add(line(pts, 0x777777, true)); extras.beamline.add(sprite('측면도의 원 (의미 미확인)', new THREE.Vector3(sc[0], 0, sc[1] + 8), 6, '#555'));
+    extras.beamline.add(line(pts, TH.dim[2], true)); extras.beamline.add(sprite('측면도의 원 (의미 미확인)', new THREE.Vector3(sc[0], 0, sc[1] + 8), 6, '#555'));
   }
+
+  // ---- themes: A studio (PBR, soft floor shadow) / B drawing (orthographic, pale fill, black edges) / C dark (glowing beams)
+  const shadow = (function () {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(128, 128, 8, 128, 128, 128); gr.addColorStop(0, 'rgba(20,26,36,0.42)'); gr.addColorStop(0.55, 'rgba(20,26,36,0.16)'); gr.addColorStop(1, 'rgba(20,26,36,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false }));
+    m.scale.set(430, 250, 1); m.position.set(60, 0, -(META.P.beam_h + 54)); m.renderOrder = -1; world.add(m); return m;
+  })();
+  function stylePart(p) {
+    const mat = p.obj.material, mp = p.mp, ghost = p.m.g === 'beamline';
+    if (p.beam) {
+      mat.opacity = Math.min(1, mp[2] * TH.beamK); mat.blending = TH.add ? THREE.AdditiveBlending : THREE.NormalBlending; mat.color.copy(p.col);
+    } else {
+      mat.color.copy(p.col).lerp(new THREE.Color(TH.lift[0]).convertSRGBToLinear(), TH.lift[1]);
+      mat.metalness = TH.flat ? 0 : mp[0]; mat.roughness = TH.flat ? 1 : mp[1]; mat.envMapIntensity = TH.envI;
+      const op = ghost ? mp[2] * TH.ghostK : mp[2]; mat.opacity = op; mat.transparent = op < 0.999; mat.depthWrite = op >= 0.9;
+      const e = p.obj.userData.edge;
+      if (e) { const dark = p.lum < 0.25; e.material.color.setHex(TH.edge[0] !== null ? TH.edge[0] : (dark ? 0x7b8696 : 0x3a4150));
+        e.material.opacity = ghost ? Math.max(TH.edge[2], 0.3) : (mp[2] < 0.9 ? TH.edge[2] : TH.edge[1]); e.material.toneMapped = false; e.material.needsUpdate = true; }
+    }
+    mat.needsUpdate = true;
+  }
+  function applyTheme(key, first) {
+    if (!THEMES[key]) key = 'a'; themeKey = key; TH = THEMES[key]; document.body.dataset.theme = key;
+    renderer.toneMapping = TH.tone; renderer.toneMappingExposure = TH.expo; buildEnv();
+    hemi.intensity = TH.hemi; sun.intensity = TH.sun; fill.intensity = TH.fill; shadow.visible = TH.shadow;
+    camera = TH.ortho ? camO : camP; camP.fov = TH.fov; camP.updateProjectionMatrix();
+    for (const p of parts) stylePart(p);
+    buildExtras(); applyState();
+    document.querySelectorAll('#themes button').forEach((b) => b.classList.toggle('on', b.dataset.v === key));
+    if (!first) { try { history.replaceState(null, '', '#' + key); } catch (err) { try { location.hash = key; } catch (e2) { /* sandboxed */ } } }
+    dirty = true;
+  }
+  function themeFromUrl() { const h = (location.hash || '').replace('#', '').toLowerCase(); const q = new URLSearchParams(location.search).get('theme'); const k = (q || h || '').charAt(0); return THEMES[k] ? k : 'a'; }
+  themeKey = themeFromUrl(); TH = THEMES[themeKey]; document.body.dataset.theme = themeKey;
+  document.getElementById('themes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) applyTheme(b.dataset.v, false); });
+  window.addEventListener('hashchange', () => { const k = themeFromUrl(); if (k !== themeKey && parts.length) applyTheme(k, true); });
 
   // ---- state
   function visibleOf(p) {
